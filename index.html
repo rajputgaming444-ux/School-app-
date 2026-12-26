@@ -88,7 +88,7 @@
 </head>
 <body>
   <section id="lockScreen" class="lock-wrap">
-    <form class="lock-card" onsubmit="unlockApp(event)">
+    <div class="lock-card">
       <div class="logo-box">🏫</div>
       <h1>उड़ान रिद्धि सिद्धि</h1>
       <div class="sub">पब्लिक स्कूल • कछनारा</div>
@@ -97,11 +97,11 @@
       </div>
       <label for="pinInput" style="display:block;font-size:13px;color:#475569;margin-bottom:8px;text-align:left;">Admin PIN (Default: 1234)</label>
       <div class="pin-box">
-        <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••" required />
+        <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••" onkeydown="if(event.key==='Enter')unlockApp()" />
       </div>
-      <button type="submit">डैशबोर्ड खोलें (Unlock)</button>
+      <button type="button" onclick="unlockApp()">डैशबोर्ड खोलें (Unlock)</button>
       <div id="lockMsg" class="msg"></div>
-    </form>
+    </div>
   </section>
 
   <main id="appShell" class="app">
@@ -268,9 +268,8 @@
       }
     })();
 
-    function unlockApp(e) {
-      e.preventDefault();
-      const entered = document.getElementById("pinInput").value.trim();
+    function unlockApp() {
+      const entered = (document.getElementById("pinInput").value || "").trim();
       if (entered === String(db.pin || "1234")) {
         document.getElementById("lockMsg").textContent = "";
         document.getElementById("lockScreen").style.display = "none";
@@ -435,3 +434,92 @@
         s.feePaid = Number(s.feePaid || 0) + amt;
         renderAll();
       }
+    }
+
+    function openReceipt(id) {
+      const s = db.students.find(x => x.id === id);
+      if (!s) return;
+      const rem = Math.max(0, Number(s.feeTotal || 0) - Number(s.feePaid || 0));
+      document.getElementById("receiptBody").innerHTML = `
+        <b>विद्यार्थी:</b> ${s.name}<br>
+        <b>पिता का नाम:</b> ${s.father}<br>
+        <b>कक्षा:</b> ${s.cls}<br>
+        <b>कुल फ़ीस:</b> ₹${s.feeTotal}<br>
+        <b>जमा फ़ीस:</b> ₹${s.feePaid}<br>
+        <b>बकाया फ़ीस:</b> ₹${rem}<br>
+        <b>दिनांक:</b> ${new Date().toLocaleDateString("hi-IN")}
+      `;
+      document.getElementById("receiptModal").style.display = "block";
+    }
+
+    function closeReceipt() {
+      document.getElementById("receiptModal").style.display = "none";
+    }
+
+    function promoteSession() {
+      const order = ["Nursery","LKG","UKG","1st","2nd","3rd","4th","5th","6th","7th","8th"];
+      db.students.forEach(s => {
+        const i = order.indexOf(s.cls);
+        if (i > -1 && i < order.length - 1) s.cls = order[i + 1];
+      });
+      renderAll();
+      alert("कक्षाएं अगले सत्र के लिए अपडेट हो गईं।");
+    }
+
+    function exportCSV() {
+      const rows = ["Name,Father,Class,Phone,FeeTotal,FeePaid,Attendance"];
+      db.students.forEach(s => rows.push(`"${s.name}","${s.father}","${s.cls}","${s.phone}",${s.feeTotal},${s.feePaid},${s.att}`));
+      const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "ursps-students-2026-27.csv";
+      a.click();
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "ursps-backup-v5.json";
+      a.click();
+    }
+
+    function importJSON(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data.students)) {
+            db = { pin: data.pin || db.pin || "1234", students: data.students };
+            saveDB();
+            renderAll();
+            alert("JSON बैकअप रिस्टोर हो गया।");
+          }
+        } catch {
+          alert("अमान्य JSON फ़ाइल।");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function changePin() {
+      const next = prompt("नया Admin PIN (4-6 अंक) लिखें:");
+      if (next && /^\d{4,6}$/.test(next.trim())) {
+        db.pin = next.trim();
+        saveDB();
+        alert("PIN अपडेट हो गया।");
+      }
+    }
+
+    function resetDemoData() {
+      if (confirm("क्या आप डेमो डेटा रीसेट करना चाहते हैं?")) {
+        db = defaultDB();
+        saveDB();
+        renderAll();
+      }
+    }
+  </script>
+</body>
+</html>

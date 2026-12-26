@@ -18,13 +18,14 @@
       --indigo: #4f46e5;
       --indigo-2: #6366f1;
       --green: #16a34a;
+      --pink: #db2777;
       --red: #dc2626;
       --border: #e5e7eb;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Noto Sans Devanagari", sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 86px; }
 
-    /* Lock Screen */
+    /* Lock */
     .lock-wrap {
       min-height: 100vh; display: grid; place-items: center; padding: 20px;
       background: linear-gradient(155deg, #3730a3 0%, #581c87 50%, #c2410c 100%);
@@ -37,161 +38,117 @@
       width: 72px; height: 72px; margin: 0 auto 12px; border-radius: 18px;
       background: #ff9800; color: #fff; display: grid; place-items: center; font-size: 34px;
     }
-    .pin-box {
-      border: 2px solid #cbd5e1; border-radius: 16px; padding: 8px 12px; margin: 10px 0 14px;
-    }
-    .pin-input {
-      width: 100%; border: none; outline: none; text-align: center;
-      letter-spacing: 12px; font-size: 24px; font-weight: 700;
-    }
-    .btn {
-      width: 100%; border: none; border-radius: 14px; padding: 12px 14px;
-      font-weight: 700; font-size: 15px; cursor: pointer; color: #fff;
-      background: linear-gradient(90deg, var(--orange-2), var(--orange));
-    }
-    .btn-ghost { background: #eef2ff; color: #1f2937; border: 1px solid var(--border); }
-    .btn-danger { background: #fee2e2; color: #991b1b; }
-    .msg { color: var(--red); font-size: 13px; min-height: 18px; margin-top: 8px; }
+    .pin-box { border: 2px solid #cbd5e1; border-radius: 16px; padding: 8px 12px; margin: 10px 0 14px; }
+    .pin-input { width: 100%; border: none; outline: none; text-align: center; letter-spacing: 12px; font-size: 24px; font-weight: 700; }
 
     /* Header */
     #appShell { display: none; }
     .topbar {
       position: sticky; top: 0; z-index: 30;
-      background: linear-gradient(90deg, #ea580c, #f97316);
-      color: #fff; padding: 12px 14px;
+      background: linear-gradient(90deg, #ea580c, #f97316); color: #fff; padding: 12px 14px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      box-shadow: 0 4px 16px rgba(234,88,12,.25);
     }
     .top-left { display: flex; align-items: center; gap: 10px; }
-    .top-icon {
-      width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,.22);
-      display: grid; place-items: center; font-size: 22px;
-    }
-    .top-title { font-weight: 800; font-size: 17px; line-height: 1.15; }
-    .mode-pill {
-      display: inline-block; margin-top: 3px; font-size: 11px; font-weight: 700;
-      background: rgba(255,255,255,.22); padding: 2px 9px; border-radius: 999px;
-    }
-    .top-actions { display: flex; gap: 8px; align-items: center; }
-    .sync-btn {
+    .top-icon { width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,.22); display: grid; place-items: center; font-size: 22px; }
+    .mode-pill { display: inline-block; margin-top: 3px; font-size: 11px; font-weight: 700; background: rgba(255,255,255,.22); padding: 2px 9px; border-radius: 999px; }
+    .top-actions { display: flex; gap: 8px; }
+    .sync-btn, .icon-btn {
       background: rgba(255,255,255,.22); color: #fff; border: 1px solid rgba(255,255,255,.35);
-      border-radius: 999px; padding: 7px 13px; font-weight: 700; font-size: 13px; cursor: pointer;
-    }
-    .icon-btn {
-      width: 36px; height: 36px; border-radius: 50%; border: none; cursor: pointer;
-      background: rgba(255,255,255,.22); color: #fff; font-size: 16px;
+      border-radius: 999px; padding: 7px 12px; font-weight: 700; font-size: 13px; cursor: pointer;
     }
 
     .container { max-width: 820px; margin: 0 auto; padding: 14px; }
-
-    /* Hero */
     .hero {
       background: linear-gradient(135deg, #4f46e5 0%, #6366f1 55%, #4338ca 100%);
-      color: #fff; border-radius: 22px; padding: 20px; margin-bottom: 16px;
-      box-shadow: 0 12px 28px rgba(79,70,229,.25);
+      color: #fff; border-radius: 22px; padding: 20px; margin-bottom: 14px;
     }
-    .hero-tag {
-      display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .6px;
-      background: rgba(255,255,255,.2); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
-    }
-    .hero h2 { margin: 0; font-size: 22px; font-weight: 800; }
-    .hero p { margin: 6px 0 0; font-size: 13.5px; opacity: .95; }
-
-    /* Quick Actions */
-    .sec-head { display: flex; justify-content: space-between; align-items: center; margin: 6px 2px 10px; }
-    .sec-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
-    .sec-head span { color: var(--orange); font-weight: 700; font-size: 13px; }
-    .qa-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
-    .qa-card {
-      border: none; border-radius: 18px; padding: 18px 10px; color: #fff; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 8px; font-weight: 800; font-size: 15px;
-      box-shadow: 0 8px 18px rgba(0,0,0,.12);
-    }
+    .hero-tag { display: inline-block; font-size: 11px; font-weight: 800; background: rgba(255,255,255,.2); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .qa-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .qa-card { border: none; border-radius: 18px; padding: 16px 8px; color: #fff; cursor: pointer; font-weight: 800; font-size: 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
     .qa-orange { background: linear-gradient(160deg, #f97316, #ea580c); }
     .qa-indigo { background: linear-gradient(160deg, #6366f1, #4f46e5); }
     .qa-amber { background: linear-gradient(160deg, #fbbf24, #d97706); }
-    .qa-card span.ico { font-size: 26px; line-height: 1; }
 
-    /* Stats */
-    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
-    .stat-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.04);
-    }
-    .stat-label { color: var(--muted); font-size: 13.5px; font-weight: 600; }
-    .stat-val { font-size: 28px; font-weight: 900; margin-top: 6px; }
-    .c-green { color: var(--green); }
-    .c-red { color: var(--red); }
-    .c-indigo { color: var(--indigo); }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 14px; }
+    .stat-val { font-size: 26px; font-weight: 900; margin-top: 4px; }
 
-    /* Search & Cards */
-    .search-box {
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      padding: 10px; display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;
-    }
-    .search-box input {
-      flex: 1 1 200px; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 14px;
-    }
-    .search-box select {
-      border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 14px; background: #fff;
-    }
+    .search-box { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 10px; display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .search-box input, .search-box select { flex: 1 1 180px; border: 1px solid var(--border); border-radius: 12px; padding: 10px; background: #fff; }
+
     .panel { display: none; }
     .panel.active { display: block; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      padding: 14px; margin-bottom: 12px;
-    }
-    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
-    .stu-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 10px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap;
-    }
-    .stu-row:last-child { border-bottom: none; }
-    .row-btns { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .mini-btn {
-      border: none; border-radius: 10px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-bottom: 12px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
-    .form-grid input, .form-grid select {
-      width: 100%; border: 1px solid var(--border); border-radius: 12px; padding: 11px; font-size: 14px; background: #fff;
+    .field label { display: block; font-size: 12.5px; font-weight: 700; color: #374151; margin-bottom: 4px; }
+    .field input, .field select, .field textarea { width: 100%; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 14px; background: #fff; }
+
+    .photo-box {
+      display: flex; gap: 12px; align-items: center; background: #fff7ed; border: 1px solid #fed7aa;
+      border-radius: 16px; padding: 12px; margin-bottom: 12px; flex-wrap: wrap;
     }
+    .photo-preview {
+      width: 78px; height: 92px; border: 2px dashed #fb923c; border-radius: 14px;
+      background: #fff; display: grid; place-items: center; overflow: hidden; font-weight: 700; color: #6b7280;
+    }
+    .photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+    .stu-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 12px 0; border-bottom: 1px solid var(--border); cursor: pointer; flex-wrap: wrap;
+    }
+    .stu-item:last-child { border-bottom: none; }
+    .avatar-sm {
+      width: 46px; height: 46px; border-radius: 12px; background: #eef2ff; color: #3730a3;
+      display: grid; place-items: center; font-weight: 800; overflow: hidden; flex-shrink: 0;
+    }
+    .avatar-sm img { width: 100%; height: 100%; object-fit: cover; }
+
+    .btn { width: 100%; border: none; border-radius: 14px; padding: 12px 14px; font-weight: 700; font-size: 14px; cursor: pointer; color: #fff; background: linear-gradient(90deg, var(--orange-2), var(--orange)); }
+    .btn-indigo { background: var(--indigo); }
+    .btn-green { background: var(--green); }
+    .btn-pink { background: var(--pink); }
+    .btn-ghost { background: #eef2ff; color: #111827; border: 1px solid var(--border); }
+    .btn-danger { background: #fee2e2; color: #991b1b; }
+    .mini { width: auto; padding: 8px 12px; border-radius: 12px; font-size: 12.5px; }
 
     /* Bottom Nav */
     .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 35;
-      background: #fff; border-top: 1px solid var(--border);
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 35; background: #fff; border-top: 1px solid var(--border);
       display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 4px 8px;
     }
-    .nav-btn {
-      background: none; border: none; color: var(--muted); cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; font-weight: 700;
-    }
+    .nav-btn { background: none; border: none; color: var(--muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; font-size: 12px; font-weight: 700; }
     .nav-btn.active { color: var(--orange); }
-    .nav-btn span.ico { font-size: 20px; }
 
-    /* Modal */
-    .modal { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.55); padding: 16px; overflow: auto; }
-    .modal-card { max-width: 520px; margin: 24px auto; background: #fff; border-radius: 20px; padding: 20px; }
+    /* Modals */
+    .modal { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(15,23,42,.65); padding: 12px; overflow: auto; }
+    .sheet { max-width: 640px; margin: 12px auto; background: #fff; border-radius: 24px; padding: 18px; }
+    .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; }
+    .cert-frame { border: 3px double #1e293b; border-radius: 14px; padding: 18px; margin-top: 10px; background: #fff; }
+    .cert-title { text-align: center; background: #0f172a; color: #fff; padding: 10px; border-radius: 10px; font-weight: 800; margin: 12px 0; }
+    .kv { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+    .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+    .pill { background: #eef2ff; color: #3730a3; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .pill-warn { background: #fef3c7; color: #92400e; }
+
     @media print {
       body * { visibility: hidden; }
-      #modal, #modal * { visibility: visible; }
-      #modal { position: static; background: none; padding: 0; }
+      #docModal, #docModal * { visibility: visible; }
+      #docModal { position: static; background: none; padding: 0; }
       .no-print { display: none !important; }
     }
   </style>
 </head>
 <body>
-  <!-- Lock Screen -->
+  <!-- PIN Lock -->
   <section id="lockScreen" class="lock-wrap">
     <div class="lock-card">
       <div class="lock-logo">🏫</div>
-      <h2 style="margin:0;font-size:21px;">उड़ान रिद्धि सिद्धि</h2>
+      <h2 style="margin:0;">उड़ान रिद्धि सिद्धि</h2>
       <div style="color:#c2410c;font-weight:700;font-size:13px;margin-top:4px;">पब्लिक स्कूल • कछनारा</div>
-      <div class="pin-box">
-        <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••" onkeydown="if(event.key==='Enter')unlockApp()" />
-      </div>
+      <div class="pin-box"><input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••" onkeydown="if(event.key==='Enter')unlockApp()" /></div>
       <button class="btn" type="button" onclick="unlockApp()">डैशबोर्ड खोलें (Unlock)</button>
-      <div id="lockMsg" class="msg"></div>
+      <div id="lockMsg" style="color:#dc2626;font-size:13px;margin-top:8px;"></div>
     </div>
   </section>
 
@@ -201,66 +158,40 @@
       <div class="top-left">
         <div class="top-icon">🏫</div>
         <div>
-          <div class="top-title">URSPS Admin</div>
-          <div class="mode-pill">Local Mode • v4/v5</div>
+          <div style="font-weight:800;font-size:16px;">URSPS Admin</div>
+          <div class="mode-pill">Local Mode</div>
         </div>
       </div>
       <div class="top-actions">
         <button class="sync-btn" type="button" onclick="exportJSON()">☁️ Sync</button>
-        <button class="icon-btn" type="button" onclick="lockApp()" title="Lock">🔒</button>
+        <button class="icon-btn" type="button" onclick="lockApp()">🔒</button>
       </div>
     </header>
 
     <main class="container">
-      <!-- HOME -->
       <section id="tab-home" class="panel active">
         <div class="hero">
           <div class="hero-tag">SINGLE-ADMIN PORTAL</div>
-          <h2>उड़ान रिद्धि सिद्धि पब्लिक स्कूल</h2>
-          <p>ग्राम कछनारा, ब्लॉक डग, जिला झालावाड़ (राजस्थान)</p>
+          <h2 style="margin:0;">उड़ान रिद्धि सिद्धि पब्लिक स्कूल</h2>
+          <p style="margin:6px 0 0;font-size:13px;">ग्राम कछनारा, ब्लॉक डग, जिला झालावाड़ (राजस्थान)</p>
         </div>
 
-        <div class="sec-head">
-          <h3>Quick Actions</h3>
-          <span>1-Tap</span>
-        </div>
         <div class="qa-grid">
-          <button class="qa-card qa-orange" type="button" onclick="switchTab('add')">
-            <span class="ico">+</span>
-            <span>नया छात्र</span>
-          </button>
-          <button class="qa-card qa-indigo" type="button" onclick="switchTab('tc')">
-            <span class="ico">📄</span>
-            <span>TC निकालें</span>
-          </button>
-          <button class="qa-card qa-amber" type="button" onclick="exportCSV()">
-            <span class="ico">☁️</span>
-            <span>बैकअप</span>
-          </button>
+          <button class="qa-card qa-orange" type="button" onclick="switchTab('add')"><span>+</span><span>नया छात्र</span></button>
+          <button class="qa-card qa-indigo" type="button" onclick="openFirstStudentCert()"><span>📄</span><span>TC निकालें</span></button>
+          <button class="qa-card qa-amber" type="button" onclick="exportCSV()"><span>☁️</span><span>बैकअप</span></button>
         </div>
 
         <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-label">कुल विद्यार्थी</div>
-            <div id="stTotal" class="stat-val">0</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">फ़ीस जमा</div>
-            <div id="stPaid" class="stat-val c-green">₹0</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">बाकी फ़ीस</div>
-            <div id="stDue" class="stat-val c-red">₹0</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">औसत उपस्थिति</div>
-            <div id="stAtt" class="stat-val c-indigo">0%</div>
-          </div>
+          <div class="stat-card"><div style="color:#6b7280;font-size:13px;">कुल विद्यार्थी</div><div id="stTotal" class="stat-val">0</div></div>
+          <div class="stat-card"><div style="color:#6b7280;font-size:13px;">फ़ीस जमा</div><div id="stPaid" class="stat-val" style="color:#16a34a;">₹0</div></div>
+          <div class="stat-card"><div style="color:#6b7280;font-size:13px;">बाकी फ़ीस</div><div id="stDue" class="stat-val" style="color:#dc2626;">₹0</div></div>
+          <div class="stat-card"><div style="color:#6b7280;font-size:13px;">औसत उपस्थिति</div><div id="stAtt" class="stat-val" style="color:#4f46e5;">0%</div></div>
         </div>
 
         <div class="search-box">
-          <input id="searchInput" placeholder="🔍 नाम, पिता या SR No. खोजें…" oninput="renderAll()" />
-          <select id="classFilter" onchange="renderAll()">
+          <input id="searchInput" placeholder="🔍 नाम, पिता या SR No. खोजें…" oninput="renderHome()" />
+          <select id="classFilter" onchange="renderHome()">
             <option value="ALL">सभी Classes</option>
             <option>Nursery</option><option>LKG</option><option>UKG</option>
             <option>1st</option><option>2nd</option><option>3rd</option><option>4th</option>
@@ -268,106 +199,119 @@
           </select>
         </div>
 
-        <!-- Bulk Class Attendance -->
         <div class="card">
-          <div class="toolbar">
-            <b>Bulk Class Attendance:</b>
-            <select id="attClass" onchange="renderAttendance()">
-              <option value="ALL">सभी Classes</option>
-              <option>Nursery</option><option>LKG</option><option>UKG</option>
-              <option>1st</option><option>2nd</option><option>3rd</option><option>4th</option>
-              <option>5th</option><option>6th</option><option>7th</option><option>8th</option>
-            </select>
-            <button class="mini-btn" style="background:#16a34a;color:#fff;" onclick="bulkAtt('P')">All P</button>
-            <button class="mini-btn" style="background:#dc2626;color:#fff;" onclick="bulkAtt('A')">All A</button>
-            <button class="mini-btn btn-ghost" onclick="bulkAtt('L')">All L</button>
-          </div>
-          <div id="attList"></div>
-        </div>
-
-        <!-- Students + Fee Receipt + WhatsApp -->
-        <div class="card">
-          <h3 style="margin:0 0 8px;">विद्यार्थी, फ़ीस व रसीद</h3>
+          <h3 style="margin:0 0 8px;">विद्यार्थी सूची (प्रोफ़ाइल के लिए क्लिक करें)</h3>
           <div id="studentList"></div>
         </div>
       </section>
 
-      <!-- ADD / EDIT -->
       <section id="tab-add" class="panel">
         <div class="card">
-          <h3 style="margin:0 0 12px;">विद्यार्थी जोड़ें / अपडेट करें</h3>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h3 style="margin:0;">नया Student रजिस्टर करें</h3>
+            <button class="btn btn-ghost mini" type="button" onclick="switchTab('home')">✕</button>
+          </div>
           <form onsubmit="saveStudent(event)">
             <input type="hidden" id="stuId" />
-            <div class="form-grid">
-              <input id="srNo" placeholder="SR No. (जैसे 101)" required />
-              <input id="stuName" placeholder="विद्यार्थी का नाम" required />
-              <input id="stuFather" placeholder="पिता का नाम" required />
-              <select id="stuClass">
-                <option>Nursery</option><option>LKG</option><option>UKG</option>
-                <option>1st</option><option>2nd</option><option>3rd</option><option>4th</option>
-                <option>5th</option><option>6th</option><option>7th</option><option>8th</option>
-              </select>
-              <input id="stuPhone" placeholder="WhatsApp नंबर" inputmode="numeric" />
-              <input id="feeTotal" type="number" placeholder="कुल फ़ीस (₹)" value="6000" required />
-              <input id="feePaid" type="number" placeholder="जमा फ़ीस (₹)" value="0" required />
+            <div class="photo-box">
+              <div id="photoPreview" class="photo-preview">Photo</div>
+              <div>
+                <div style="font-weight:700;font-size:14px;margin-bottom:6px;">छात्र का फोटो अपलोड करें</div>
+                <input id="stuPhotoInput" type="file" accept="image/*" onchange="handlePhoto(event)" />
+                <div style="font-size:12px;color:#6b7280;margin-top:4px;">Passport size या स्पष्ट फोटो चुनें</div>
+              </div>
             </div>
-            <div class="row-btns" style="margin-top:12px;">
-              <button class="btn" type="submit" style="width:auto;">सेव करें</button>
-              <button class="mini-btn btn-ghost" type="button" onclick="resetForm()">रीसेट</button>
+
+            <div class="form-grid">
+              <div class="field"><label>SR / Admission No.*</label><input id="srNo" placeholder="e.g. 101" required /></div>
+              <div class="field"><label>Class*</label>
+                <select id="stuClass">
+                  <option>Nursery</option><option>LKG</option><option>UKG</option>
+                  <option>1st</option><option>2nd</option><option>3rd</option><option>4th</option>
+                  <option>5th</option><option>6th</option><option>7th</option><option>8th</option>
+                </select>
+              </div>
+              <div class="field"><label>Student का पूरा नाम*</label><input id="stuName" placeholder="e.g. आरव शर्मा" required /></div>
+              <div class="field"><label>Father's Name*</label><input id="stuFather" placeholder="श्री राजेश शर्मा" required /></div>
+              <div class="field"><label>Mother's Name</label><input id="stuMother" placeholder="श्रीमती सुनीता शर्मा" /></div>
+              <div class="field"><label>छात्र का आधार नंबर (max 12)</label><input id="stuAadhaar" inputmode="numeric" maxlength="12" oninput="digitsOnly(this,12)" placeholder="XXXX XXXX XXXX" /></div>
+              <div class="field"><label>माता का आधार नंबर (max 12)</label><input id="motherAadhaar" inputmode="numeric" maxlength="12" oninput="digitsOnly(this,12)" placeholder="XXXX XXXX XXXX" /></div>
+              <div class="field"><label>पिता का आधार नंबर (max 12)</label><input id="fatherAadhaar" inputmode="numeric" maxlength="12" oninput="digitsOnly(this,12)" placeholder="XXXX XXXX XXXX" /></div>
+              <div class="field"><label>Date of Birth*</label><input id="stuDob" type="date" required /></div>
+              <div class="field"><label>Mobile Number (max 10)</label><input id="stuPhone" inputmode="numeric" maxlength="10" oninput="digitsOnly(this,10)" placeholder="9876543210" /></div>
+              <div class="field"><label>पता (Address)</label><input id="stuAddress" placeholder="ग्राम कछनारा, डग" /></div>
+              <div class="field"><label>आवागमन का माध्यम (Transport)*</label>
+                <select id="stuTransport">
+                  <option value="स्कूल वाहन से आएगा">🚌 स्कूल वाहन से आएगा</option>
+                  <option value="स्वयं आएगा">🚶 स्वयं आएगा</option>
+                </select>
+              </div>
+              <div class="field"><label>Total Fees (₹)</label><input id="feeTotal" type="number" value="6000" required /></div>
+              <div class="field"><label>Paid Fees (₹)</label><input id="feePaid" type="number" value="0" required /></div>
+            </div>
+
+            <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+              <button class="btn" type="submit" style="flex:1;">छात्र सेव करें</button>
+              <button class="btn btn-ghost mini" type="button" onclick="resetForm()">रीसेट</button>
             </div>
           </form>
         </div>
       </section>
 
-      <!-- TC / CERT -->
       <section id="tab-tc" class="panel">
         <div class="card">
-          <h3 style="margin:0 0 10px;">TC / फ़ीस रसीद</h3>
-          <div id="tcList"></div>
+          <h3 style="margin:0 0 10px;">प्रमाण पत्र व TC (छात्र चुनें)</h3>
+          <div id="tcStudentList"></div>
         </div>
       </section>
 
-      <!-- SETTINGS -->
       <section id="tab-settings" class="panel">
         <div class="card">
-          <h3 style="margin:0 0 12px;">डेटा सेफ्टी व सेटिंग्स</h3>
-          <div class="row-btns">
-            <button class="mini-btn" style="background:#ea580c;color:#fff;" onclick="exportCSV()">CSV Export</button>
-            <button class="mini-btn btn-ghost" onclick="exportJSON()">JSON Backup</button>
-            <label class="mini-btn btn-ghost" style="cursor:pointer;">
-              JSON Restore
-              <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)" />
-            </label>
-            <button class="mini-btn" style="background:#4f46e5;color:#fff;" onclick="promoteSession()">Session Promotion</button>
-            <button class="mini-btn btn-ghost" onclick="changePin()">PIN बदलें</button>
-            <button class="mini-btn btn-danger" onclick="clearAll()">सब साफ़ करें</button>
+          <h3 style="margin:0 0 10px;">डेटा सेफ्टी व सेटिंग्स</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn mini" onclick="exportCSV()">CSV Export</button>
+            <button class="btn btn-ghost mini" onclick="exportJSON()">JSON Backup</button>
+            <label class="btn btn-ghost mini" style="cursor:pointer;">JSON Restore <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)" /></label>
+            <button class="btn btn-indigo mini" onclick="changePin()">PIN बदलें</button>
           </div>
         </div>
       </section>
     </main>
 
     <nav class="bottom-nav">
-      <button id="nav-home" class="nav-btn active" type="button" onclick="switchTab('home')"><span class="ico">🏠</span>Home</button>
-      <button id="nav-add" class="nav-btn" type="button" onclick="switchTab('add')"><span class="ico">➕</span>Add</button>
-      <button id="nav-tc" class="nav-btn" type="button" onclick="switchTab('tc')"><span class="ico">📄</span>TC/Cert</button>
-      <button id="nav-settings" class="nav-btn" type="button" onclick="switchTab('settings')"><span class="ico">⚙️</span>Settings</button>
+      <button id="nav-home" class="nav-btn active" type="button" onclick="switchTab('home')">🏠<span>Home</span></button>
+      <button id="nav-add" class="nav-btn" type="button" onclick="switchTab('add')">➕<span>Add</span></button>
+      <button id="nav-tc" class="nav-btn" type="button" onclick="switchTab('tc')">📄<span>TC/Cert</span></button>
+      <button id="nav-settings" class="nav-btn" type="button" onclick="switchTab('settings')">⚙️<span>Settings</span></button>
     </nav>
   </div>
 
-  <div id="modal" class="modal">
-    <div class="modal-card">
-      <div id="modalBody" style="line-height:1.75;font-size:14px;"></div>
-      <div class="row-btns no-print" style="margin-top:16px;">
-        <button class="mini-btn" style="background:#4f46e5;color:#fff;" onclick="window.print()">Print / PDF</button>
-        <button class="mini-btn btn-ghost" onclick="closeModal()">बंद करें</button>
+  <!-- Student Profile Modal -->
+  <div id="profileModal" class="modal">
+    <div id="profileContent" class="sheet"></div>
+  </div>
+
+  <!-- Full Form / Certificate Print Modal -->
+  <div id="docModal" class="modal">
+    <div class="sheet">
+      <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+        <button class="btn btn-ghost mini" type="button" onclick="backToProfile()">← बैक (Back)</button>
+        <button class="btn mini" type="button" onclick="window.print()">🖨️ Print / Save PDF</button>
+        <span style="margin-left:auto;font-size:12px;color:#6b7280;font-weight:700;">Document Preview</span>
+      </div>
+      <div id="docBody"></div>
+      <div class="no-print" style="margin-top:14px;">
+        <button class="btn btn-ghost" type="button" onclick="backToProfile()">← प्रोफ़ाइल पर वापस जाएं</button>
       </div>
     </div>
   </div>
 
   <script>
-    const DB_KEY = "ursps_portal_db_v5";
-    const defaultDB = () => ({ pin: "1234", students: [] });
+    const DB_KEY = "ursps_full_v5_db";
+    let tempPhoto = "";
+    let activeStudentId = null;
 
+    const defaultDB = () => ({ pin: "1234", students: [] });
     function loadDB() {
       try {
         const d = JSON.parse(localStorage.getItem(DB_KEY) || "null");
@@ -377,17 +321,27 @@
     let db = loadDB();
     const saveDB = () => localStorage.setItem(DB_KEY, JSON.stringify(db));
 
-    if ((location.protocol === "https:" || location.protocol === "http:") && "serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    function digitsOnly(el, max) {
+      el.value = (el.value || "").replace(/\D/g, "").slice(0, max);
+    }
+
+    function handlePhoto(e) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        tempPhoto = r.result;
+        document.getElementById("photoPreview").innerHTML = `<img src="${tempPhoto}" alt="Photo" />`;
+      };
+      r.readAsDataURL(f);
     }
 
     function unlockApp() {
-      const val = (document.getElementById("pinInput").value || "").trim();
-      if (val === String(db.pin || "1234")) {
+      if ((document.getElementById("pinInput").value || "").trim() === String(db.pin || "1234")) {
         document.getElementById("lockMsg").textContent = "";
         document.getElementById("lockScreen").style.display = "none";
         document.getElementById("appShell").style.display = "block";
-        renderAll();
+        renderHome();
       } else {
         document.getElementById("lockMsg").textContent = "गलत PIN! डिफ़ॉल्ट 1234 है।";
       }
@@ -399,220 +353,17 @@
       document.getElementById("lockScreen").style.display = "grid";
     }
 
-    function switchTab(tab) {
+    function switchTab(t) {
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById("tab-" + tab).classList.add("active");
-      document.getElementById("nav-" + tab).classList.add("active");
-      if (tab === "tc") renderTC();
-    }
-
-    function renderAll() {
-      const total = db.students.length;
-      const paid = db.students.reduce((s, x) => s + Number(x.feePaid || 0), 0);
-      const due = db.students.reduce((s, x) => s + Math.max(0, Number(x.feeTotal || 0) - Number(x.feePaid || 0)), 0);
-      const present = db.students.filter(x => x.att === "P").length;
-      const pct = total ? Math.round((present / total) * 100) : 0;
-
-      document.getElementById("stTotal").textContent = total;
-      document.getElementById("stPaid").textContent = "₹" + paid;
-      document.getElementById("stDue").textContent = "₹" + due;
-      document.getElementById("stAtt").textContent = pct + "%";
-
-      renderAttendance();
-
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const cf = document.getElementById("classFilter").value;
-      const list = db.students.filter(s =>
-        (cf === "ALL" || s.cls === cf) &&
-        (!q || String(s.sr).toLowerCase().includes(q) || s.name.toLowerCase().includes(q) || s.father.toLowerCase().includes(q))
-      );
-
-      document.getElementById("studentList").innerHTML = list.length ? list.map(s => {
-        const rem = Math.max(0, Number(s.feeTotal || 0) - Number(s.feePaid || 0));
-        const wa = encodeURIComponent(`नमस्ते ${s.father} जी, उड़ान रिद्धि सिद्धि पब्लिक स्कूल (कछनारा) से ${s.name} की बकाया फ़ीस ₹${rem} है।`);
-        return `
-          <div class="stu-row">
-            <div>
-              <b>${s.name}</b> <small style="color:#6b7280">(SR: ${s.sr} • ${s.cls})</small><br>
-              <small style="color:#6b7280">पिता: ${s.father} • जमा: ₹${s.feePaid} • बाकी: ₹${rem}</small>
-            </div>
-            <div class="row-btns">
-              <button class="mini-btn" style="background:#dcfce7;color:#166534;" onclick="addFee(${s.id})">+ फ़ीस</button>
-              <button class="mini-btn btn-ghost" onclick="openReceipt(${s.id})">रसीद</button>
-              <a href="https://wa.me/91${(s.phone || "").replace(/\D/g, "")}?text=${wa}" target="_blank" rel="noopener"><button type="button" class="mini-btn btn-ghost">WA</button></a>
-              <button class="mini-btn btn-ghost" onclick="editStu(${s.id})">Edit</button>
-              <button class="mini-btn btn-danger" onclick="delStu(${s.id})">Del</button>
-            </div>
-          </div>
-        `;
-      }).join("") : `<div style="text-align:center;color:#6b7280;padding:16px;">कोई रिकॉर्ड नहीं। "+ नया छात्र" से जोड़ें।</div>`;
-      saveDB();
-    }
-
-    function renderAttendance() {
-      const cf = document.getElementById("attClass").value;
-      const list = db.students.filter(s => cf === "ALL" || s.cls === cf);
-      document.getElementById("attList").innerHTML = list.length ? list.map(s => `
-        <div class="stu-row">
-          <div><b>${s.name}</b> <small style="color:#6b7280">(${s.cls})</small></div>
-          <select onchange="setAtt(${s.id}, this.value)" style="border:1px solid var(--border);border-radius:10px;padding:6px 10px;">
-            <option value="P" ${s.att === "P" ? "selected" : ""}>Present (P)</option>
-            <option value="A" ${s.att === "A" ? "selected" : ""}>Absent (A)</option>
-            <option value="L" ${s.att === "L" ? "selected" : ""}>Leave (L)</option>
-          </select>
-        </div>
-      `).join("") : `<div style="color:#6b7280;font-size:13px;">इस क्लास में कोई छात्र नहीं।</div>`;
-    }
-
-    function setAtt(id, val) {
-      const s = db.students.find(x => x.id === id);
-      if (s) { s.att = val; renderAll(); }
-    }
-
-    function bulkAtt(val) {
-      const cf = document.getElementById("attClass").value;
-      db.students.forEach(s => { if (cf === "ALL" || s.cls === cf) s.att = val; });
-      renderAll();
-    }
-
-    function addFee(id) {
-      const s = db.students.find(x => x.id === id);
-      if (!s) return;
-      const amt = Number(prompt(`${s.name} की नई जमा राशि (₹):`, "500") || 0);
-      if (amt > 0) { s.feePaid = Number(s.feePaid || 0) + amt; renderAll(); }
-    }
-
-    function openReceipt(id) {
-      const s = db.students.find(x => x.id === id);
-      if (!s) return;
-      const rem = Math.max(0, Number(s.feeTotal || 0) - Number(s.feePaid || 0));
-      document.getElementById("modalBody").innerHTML = `
-        <h3 style="margin:0 0 6px;">फ़ीस रसीद (2026-27)</h3>
-        <div style="color:#6b7280;font-size:12px;margin-bottom:10px;">उड़ान रिद्धि सिद्धि पब्लिक स्कूल, कछनारा</div>
-        <b>SR:</b> ${s.sr} | <b>नाम:</b> ${s.name} | <b>कक्षा:</b> ${s.cls}<br>
-        <b>पिता:</b> ${s.father}<br>
-        <b>कुल फ़ीस:</b> ₹${s.feeTotal} | <b>जमा:</b> ₹${s.feePaid} | <b>बाकी:</b> ₹${rem}
-      `;
-      document.getElementById("modal").style.display = "block";
+      document.getElementById("tab-" + t).classList.add("active");
+      document.getElementById("nav-" + t).classList.add("active");
+      if (t === "tc") renderTCList();
     }
 
     function saveStudent(e) {
       e.preventDefault();
       const id = document.getElementById("stuId").value;
+      const existing = id ? db.students.find(x => x.id === Number(id)) : null;
       const obj = {
-        id: id ? Number(id) : Date.now(),
-        sr: document.getElementById("srNo").value.trim(),
-        name: document.getElementById("stuName").value.trim(),
-        father: document.getElementById("stuFather").value.trim(),
-        cls: document.getElementById("stuClass").value,
-        phone: document.getElementById("stuPhone").value.trim(),
-        feeTotal: Number(document.getElementById("feeTotal").value || 0),
-        feePaid: Number(document.getElementById("feePaid").value || 0),
-        att: "P"
-      };
-      if (id) {
-        const i = db.students.findIndex(x => x.id === Number(id));
-        if (i > -1) { obj.att = db.students[i].att; db.students[i] = obj; }
-      } else db.students.push(obj);
-      resetForm();
-      switchTab("home");
-      renderAll();
-    }
-
-    function editStu(id) {
-      const s = db.students.find(x => x.id === id);
-      if (!s) return;
-      document.getElementById("stuId").value = s.id;
-      document.getElementById("srNo").value = s.sr;
-      document.getElementById("stuName").value = s.name;
-      document.getElementById("stuFather").value = s.father;
-      document.getElementById("stuClass").value = s.cls;
-      document.getElementById("stuPhone").value = s.phone || "";
-      document.getElementById("feeTotal").value = s.feeTotal;
-      document.getElementById("feePaid").value = s.feePaid;
-      switchTab("add");
-    }
-
-    function delStu(id) {
-      if (confirm("हटाना है?")) { db.students = db.students.filter(x => x.id !== id); renderAll(); }
-    }
-
-    function resetForm() {
-      document.getElementById("stuId").value = "";
-      document.getElementById("srNo").value = "";
-      document.getElementById("stuName").value = "";
-      document.getElementById("stuFather").value = "";
-      document.getElementById("stuPhone").value = "";
-      document.getElementById("feeTotal").value = "6000";
-      document.getElementById("feePaid").value = "0";
-    }
-
-    function renderTC() {
-      document.getElementById("tcList").innerHTML = db.students.length ? db.students.map(s => `
-        <div class="stu-row">
-          <div><b>${s.name}</b> (${s.cls} • SR ${s.sr})</div>
-          <button class="mini-btn" style="background:#4f46e5;color:#fff;" onclick="openTC(${s.id})">TC प्रिंट</button>
-        </div>
-      `).join("") : "कोई रिकॉर्ड नहीं।";
-    }
-
-    function openTC(id) {
-      const s = db.students.find(x => x.id === id);
-      if (!s) return;
-      document.getElementById("modalBody").innerHTML = `
-        <h3 style="margin:0 0 6px;">स्थानांतरण प्रमाण-पत्र (TC)</h3>
-        <div style="color:#6b7280;font-size:12px;margin-bottom:10px;">उड़ान रिद्धि सिद्धि पब्लिक स्कूल, ग्राम कछनारा, ब्लॉक डग, झालावाड़</div>
-        <b>SR No.:</b> ${s.sr}<br><b>नाम:</b> ${s.name}<br><b>पिता:</b> ${s.father}<br><b>कक्षा:</b> ${s.cls}<br><b>दिनांक:</b> ${new Date().toLocaleDateString("hi-IN")}
-      `;
-      document.getElementById("modal").style.display = "block";
-    }
-    const closeModal = () => document.getElementById("modal").style.display = "none";
-
-    function promoteSession() {
-      const order = ["Nursery","LKG","UKG","1st","2nd","3rd","4th","5th","6th","7th","8th"];
-      db.students.forEach(s => { const i = order.indexOf(s.cls); if (i > -1 && i < order.length - 1) s.cls = order[i + 1]; });
-      renderAll();
-      alert("कक्षाएं अगले सत्र के लिए प्रमोट हो गईं।");
-    }
-
-    function exportCSV() {
-      const rows = ["SR,Name,Father,Class,Phone,FeeTotal,FeePaid,Att"];
-      db.students.forEach(s => rows.push(`"${s.sr}","${s.name}","${s.father}","${s.cls}","${s.phone}",${s.feeTotal},${s.feePaid},${s.att}`));
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([rows.join("\n")], { type: "text/csv" }));
-      a.download = "ursps-2026-27.csv";
-      a.click();
-    }
-
-    function exportJSON() {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: "application/json" }));
-      a.download = "ursps-backup.json";
-      a.click();
-    }
-
-    function importJSON(e) {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
-        try {
-          const d = JSON.parse(r.result);
-          if (Array.isArray(d.students)) { db = { pin: d.pin || "1234", students: d.students }; saveDB(); renderAll(); alert("Restore हो गया।"); }
-        } catch { alert("गलत JSON फ़ाइल।"); }
-      };
-      r.readAsText(f);
-    }
-
-    function changePin() {
-      const p = prompt("नया 4-6 अंकों का PIN:");
-      if (p && /^\d{4,6}$/.test(p.trim())) { db.pin = p.trim(); saveDB(); alert("PIN अपडेट हो गया।"); }
-    }
-
-    function clearAll() {
-      if (confirm("सभी रिकॉर्ड साफ़ करें?")) { db.students = []; saveDB(); renderAll(); }
-    }
-  </script>
-</body>
-</html>
+        id: id ? N

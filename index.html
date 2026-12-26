@@ -124,17 +124,23 @@
     .modal { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(15,23,42,.65); padding: 12px; overflow: auto; }
     .sheet { max-width: 640px; margin: 12px auto; background: #fff; border-radius: 24px; padding: 18px; }
     .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; }
-    .cert-frame { border: 3px double #1e293b; border-radius: 14px; padding: 18px; margin-top: 10px; background: #fff; }
-    .cert-title { text-align: center; background: #0f172a; color: #fff; padding: 10px; border-radius: 10px; font-weight: 800; margin: 12px 0; }
-    .kv { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+    .cert-frame { border: 3px double #1e293b; border-radius: 14px; padding: 16px; margin-top: 8px; background: #fff; break-inside: avoid; page-break-inside: avoid; }
+    .cert-title { text-align: center; background: #0f172a; color: #fff; padding: 9px; border-radius: 10px; font-weight: 800; margin: 10px 0; }
+    .kv { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #f1f5f9; font-size: 13.5px; break-inside: avoid; page-break-inside: avoid; }
     .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
     .pill { background: #eef2ff; color: #3730a3; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
     .pill-warn { background: #fef3c7; color: #92400e; }
 
+    @page { size: A4 portrait; margin: 10mm; }
     @media print {
+      html, body { width: 100%; height: auto; margin: 0 !important; padding: 0 !important; background: #fff !important; }
       body * { visibility: hidden; }
       #docModal, #docModal * { visibility: visible; }
-      #docModal { position: static; background: none; padding: 0; }
+      #docModal { position: static !important; inset: auto !important; background: #fff !important; padding: 0 !important; overflow: visible !important; }
+      .sheet { max-width: 100% !important; width: 100% !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+      .cert-frame { margin-top: 0 !important; padding: 12px 14px !important; font-size: 12px; }
+      .cert-title { margin: 8px 0 !important; padding: 7px !important; font-size: 15px; }
+      .kv { padding: 4px 0 !important; font-size: 12px !important; }
       .no-print { display: none !important; }
     }
   </style>
@@ -321,6 +327,14 @@
     let db = loadDB();
     const saveDB = () => localStorage.setItem(DB_KEY, JSON.stringify(db));
 
+    function todayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
     function digitsOnly(el, max) {
       el.value = (el.value || "").replace(/\D/g, "").slice(0, max);
     }
@@ -340,347 +354,4 @@
       if ((document.getElementById("pinInput").value || "").trim() === String(db.pin || "1234")) {
         document.getElementById("lockMsg").textContent = "";
         document.getElementById("lockScreen").style.display = "none";
-        document.getElementById("appShell").style.display = "block";
-        renderHome();
-      } else {
-        document.getElementById("lockMsg").textContent = "गलत PIN! डिफ़ॉल्ट 1234 है।";
-      }
-    }
-
-    function lockApp() {
-      document.getElementById("pinInput").value = "";
-      document.getElementById("appShell").style.display = "none";
-      document.getElementById("lockScreen").style.display = "grid";
-    }
-
-    function switchTab(t) {
-      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById("tab-" + t).classList.add("active");
-      document.getElementById("nav-" + t).classList.add("active");
-      if (t === "tc") renderTCList();
-    }
-
-    function saveStudent(e) {
-      e.preventDefault();
-      const id = document.getElementById("stuId").value;
-      const existing = id ? db.students.find(x => x.id === Number(id)) : null;
-      const obj = {
-        id: id ? Number(id) : Date.now(),
-        sr: document.getElementById("srNo").value.trim(),
-        cls: document.getElementById("stuClass").value,
-        name: document.getElementById("stuName").value.trim(),
-        father: document.getElementById("stuFather").value.trim(),
-        mother: document.getElementById("stuMother").value.trim(),
-        stuAadhaar: (document.getElementById("stuAadhaar").value || "").replace(/\D/g, "").slice(0, 12),
-        motherAadhaar: (document.getElementById("motherAadhaar").value || "").replace(/\D/g, "").slice(0, 12),
-        fatherAadhaar: (document.getElementById("fatherAadhaar").value || "").replace(/\D/g, "").slice(0, 12),
-        dob: document.getElementById("stuDob").value,
-        phone: (document.getElementById("stuPhone").value || "").replace(/\D/g, "").slice(0, 10),
-        address: document.getElementById("stuAddress").value.trim(),
-        transport: document.getElementById("stuTransport").value,
-        feeTotal: Number(document.getElementById("feeTotal").value || 0),
-        feePaid: Number(document.getElementById("feePaid").value || 0),
-        photo: tempPhoto || existing?.photo || "",
-        schoolDays: existing?.schoolDays ?? 0,
-        presentDays: existing?.presentDays ?? 0,
-        results: existing?.results || []
-      };
-      if (existing) Object.assign(existing, obj);
-      else db.students.push(obj);
-      saveDB();
-      resetForm();
-      switchTab("home");
-      renderHome();
-    }
-
-    function resetForm() {
-      document.getElementById("stuId").value = "";
-      ["srNo","stuName","stuFather","stuMother","stuAadhaar","motherAadhaar","fatherAadhaar","stuDob","stuPhone","stuAddress"].forEach(id => document.getElementById(id).value = "");
-      document.getElementById("feeTotal").value = "6000";
-      document.getElementById("feePaid").value = "0";
-      document.getElementById("stuPhotoInput").value = "";
-      tempPhoto = "";
-      document.getElementById("photoPreview").innerHTML = "Photo";
-    }
-
-    function renderHome() {
-      const total = db.students.length;
-      const paid = db.students.reduce((a, s) => a + Number(s.feePaid || 0), 0);
-      const due = db.students.reduce((a, s) => a + Math.max(0, Number(s.feeTotal || 0) - Number(s.feePaid || 0)), 0);
-      const daysSum = db.students.reduce((a, s) => a + Number(s.schoolDays || 0), 0);
-      const presSum = db.students.reduce((a, s) => a + Number(s.presentDays || 0), 0);
-      const pct = daysSum ? Math.round((presSum / daysSum) * 100) : 0;
-
-      document.getElementById("stTotal").textContent = total;
-      document.getElementById("stPaid").textContent = "₹" + paid;
-      document.getElementById("stDue").textContent = "₹" + due;
-      document.getElementById("stAtt").textContent = pct + "%";
-
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const cf = document.getElementById("classFilter").value;
-      const list = db.students.filter(s =>
-        (cf === "ALL" || s.cls === cf) &&
-        (!q || s.name.toLowerCase().includes(q) || s.father.toLowerCase().includes(q) || String(s.sr).toLowerCase().includes(q))
-      );
-
-      document.getElementById("studentList").innerHTML = list.length ? list.map(s => {
-        const rem = Math.max(0, Number(s.feeTotal || 0) - Number(s.feePaid || 0));
-        return `
-          <div class="stu-item" onclick="openProfile(${s.id})">
-            <div style="display:flex;gap:10px;align-items:center;">
-              <div class="avatar-sm">${s.photo ? `<img src="${s.photo}" />` : s.name.slice(0,1)}</div>
-              <div>
-                <b>${s.name}</b> <span class="pill">SR: ${s.sr}</span> <span class="pill">${s.cls}</span><br>
-                <small style="color:#6b7280">पिता: ${s.father} • बाकी: ₹${rem}</small>
-              </div>
-            </div>
-            <span style="color:#ea580c;font-weight:700;">खोलें ›</span>
-          </div>
-        `;
-      }).join("") : `<div style="text-align:center;color:#6b7280;padding:16px;">कोई छात्र नहीं मिला। "+ नया छात्र" से जोड़ें।</div>`;
-    }
-
-    function openProfile(id) {
-      activeStudentId = id;
-      const s = db.students.find(x => x.id === id);
-      if (!s) return;
-      const due = Math.max(0, Number(s.feeTotal || 0) - Number(s.feePaid || 0));
-      const pct = s.schoolDays ? Math.round((s.presentDays / s.schoolDays) * 100) : 100;
-      const hasAadhaar = (v) => v ? "XXXX-XXXX-" + v.slice(-4) : "-";
-
-      document.getElementById("profileContent").innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
-          <div style="display:flex;gap:12px;align-items:center;">
-            <div class="photo-preview" style="width:68px;height:78px;margin:0;">${s.photo ? `<img src="${s.photo}" />` : s.name.slice(0,1)}</div>
-            <div>
-              <div class="pill-row">
-                <span class="pill">SR: ${s.sr}</span>
-                <span class="pill">${s.cls}</span>
-                <span class="pill pill-warn">${s.transport}</span>
-              </div>
-              <h2 style="margin:2px 0;">${s.name}</h2>
-              <div style="font-size:13px;color:#4b5563;">पिता: ${s.father} | माता: ${s.mother || "-"}</div>
-              <div style="font-size:12.5px;color:#6b7280;">जन्म तिथि: ${s.dob || "-"} | मोबाइल: ${s.phone || "-"}</div>
-              <div style="font-size:12px;color:#6b7280;">आधार — छात्र: ${hasAadhaar(s.stuAadhaar)} | माता: ${hasAadhaar(s.motherAadhaar)} | पिता: ${hasAadhaar(s.fatherAadhaar)}</div>
-            </div>
-          </div>
-          <button class="btn btn-ghost mini" type="button" onclick="closeProfile()">✕</button>
-        </div>
-
-        <button class="btn btn-indigo" style="margin-top:14px;" type="button" onclick="openFullForm(${s.id})">📋 पूरी जानकारी का फ़ॉर्म देखें / PDF सेव करें</button>
-
-        <div class="card" style="margin-top:12px;">
-          <div style="font-weight:700;font-size:13px;color:#4b5563;">प्रमाण पत्र & TC निकालें (AUTO-FILL)</div>
-          <div class="cert-grid">
-            <button class="btn mini" type="button" onclick="openCert(${s.id},'study')">🖨️ अध्ययन प्रमाण पत्र</button>
-            <button class="btn btn-indigo mini" type="button" onclick="openCert(${s.id},'tc')">🖨️ स्थानांतरण (TC)</button>
-            <button class="btn btn-green mini" type="button" onclick="openCert(${s.id},'character')">🖨️ चरित्र प्रमाण पत्र</button>
-            <button class="btn btn-pink mini" type="button" onclick="openCert(${s.id},'fee')">🖨️ Fee Clearance</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <h4 style="margin:0 0 8px;">💰 Fees Record</h4>
-          <div class="kv"><span>Total Fees:</span><b>₹${s.feeTotal}</b></div>
-          <div class="kv"><span>जमा (Paid):</span><b style="color:#16a34a;">₹${s.feePaid}</b></div>
-          <div class="kv"><span>बाकी (Due):</span><b style="color:#dc2626;">₹${due}</b></div>
-          <div style="display:flex;gap:8px;margin-top:10px;">
-            <input id="addFeeAmt" type="number" placeholder="राशि ₹" style="flex:1;border:1px solid var(--border);border-radius:12px;padding:10px;" />
-            <button class="btn btn-green mini" type="button" onclick="payFee(${s.id})">+ जमा करें</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <h4 style="margin:0 0 8px;">📅 Attendance Summary</h4>
-          <div class="kv"><span>Total School Days:</span><b>${s.schoolDays}</b></div>
-          <div class="kv"><span>Present Days:</span><b>${s.presentDays}</b></div>
-          <div class="kv"><span>Attendance %:</span><b>${pct}%</b></div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
-            <button class="btn btn-indigo" type="button" onclick="markDay(${s.id},true)">+1 Present</button>
-            <button class="btn" type="button" onclick="markDay(${s.id},false)">+1 Absent</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <h4 style="margin:0 0 8px;">📊 Test और पिछली Class के Results</h4>
-          <div class="form-grid">
-            <input id="resExam" placeholder="Exam / Class (e.g. Unit Test 1)" style="border:1px solid var(--border);border-radius:12px;padding:10px;" />
-            <input id="resScore" placeholder="Marks / % (e.g. 84%)" style="border:1px solid var(--border);border-radius:12px;padding:10px;" />
-          </div>
-          <button class="btn btn-indigo" style="margin-top:8px;" type="button" onclick="addResult(${s.id})">+ Result जोड़ें</button>
-          <div style="margin-top:8px;font-size:13px;">
-            ${(s.results || []).length ? s.results.map(r => `<div class="kv"><span>${r.exam}</span><b>${r.score}</b></div>`).join("") : `<div style="color:#6b7280;">अभी तक कोई exam result नहीं जोड़ा गया है।</div>`}
-          </div>
-        </div>
-
-        <div style="display:flex;justify-content:space-between;gap:8px;margin-top:12px;">
-          <button class="btn btn-danger mini" type="button" onclick="deleteStudent(${s.id})">🗑️ Student Record डिलीट करें</button>
-          <button class="btn btn-ghost mini" type="button" onclick="closeProfile()">← वापस जाएं</button>
-        </div>
-      `;
-      document.getElementById("profileModal").style.display = "block";
-    }
-
-    function closeProfile() { document.getElementById("profileModal").style.display = "none"; }
-    function backToProfile() {
-      document.getElementById("docModal").style.display = "none";
-      if (activeStudentId) openProfile(activeStudentId);
-    }
-
-    function openFullForm(id) {
-      const s = db.students.find(x => x.id === id);
-      if (!s) return;
-      const mask = v => v ? `XXXX-XXXX-${v.slice(-4)}` : "-";
-      document.getElementById("docBody").innerHTML = `
-        <div class="cert-frame">
-          <div style="text-align:center;">
-            <h2 style="margin:0;">उड़ान रिद्धि सिद्धि पब्लिक स्कूल</h2>
-            <div style="font-size:13px;color:#4b5563;">ग्राम कछनारा, ब्लॉक डग, जिला झालावाड़ (राजस्थान)</div>
-          </div>
-          <div class="cert-title">विद्यार्थी प्रवेश एवं पूर्ण विवरण फ़ॉर्म</div>
-          <div style="display:flex;gap:14px;align-items:center;margin-bottom:12px;">
-            <div class="photo-preview" style="width:82px;height:96px;margin:0;">${s.photo ? `<img src="${s.photo}" />` : "Photo"}</div>
-            <div style="flex:1;">
-              <div class="kv"><span>SR / Admission No.:</span><b>${s.sr}</b></div>
-              <div class="kv"><span>Class:</span><b>${s.cls}</b></div>
-              <div class="kv"><span>Transport:</span><b>${s.transport}</b></div>
-            </div>
-          </div>
-          <div class="kv"><span>Student Name:</span><b>${s.name}</b></div>
-          <div class="kv"><span>Father's Name:</span><b>${s.father}</b></div>
-          <div class="kv"><span>Mother's Name:</span><b>${s.mother || "-"}</b></div>
-          <div class="kv"><span>Date of Birth:</span><b>${s.dob || "-"}</b></div>
-          <div class="kv"><span>Mobile Number:</span><b>${s.phone || "-"}</b></div>
-          <div class="kv"><span>Address:</span><b>${s.address || "-"}</b></div>
-          <div class="kv"><span>छात्र आधार:</span><b>${mask(s.stuAadhaar)}</b></div>
-          <div class="kv"><span>माता आधार:</span><b>${mask(s.motherAadhaar)}</b></div>
-          <div class="kv"><span>पिता आधार:</span><b>${mask(s.fatherAadhaar)}</b></div>
-          <div class="kv"><span>Fees (Paid / Total):</span><b>₹${s.feePaid} / ₹${s.feeTotal}</b></div>
-        </div>
-      `;
-      document.getElementById("profileModal").style.display = "none";
-      document.getElementById("docModal").style.display = "block";
-    }
-
-    function openCert(id, type) {
-      const s = db.students.find(x => x.id === id);
-      if (!s) return;
-      const today = new Date().toLocaleDateString("en-GB");
-      const due = Math.max(0, Number(s.feeTotal || 0) - Number(s.feePaid || 0));
-      const titles = {
-        study: "अध्ययन प्रमाण पत्र (Study Certificate)",
-        tc: "स्थानांतरण प्रमाण पत्र (Transfer Certificate)",
-        character: "चरित्र प्रमाण पत्र (Character Certificate)",
-        fee: "शुल्क अदायगी प्रमाण पत्र (Fee Clearance)"
-      };
-      const bodies = {
-        study: `प्रमाणित किया जाता है कि छात्र/छात्रा <b>${s.name}</b>, पिता <b>${s.father}</b>, माता <b>${s.mother || "-"}</b>, निवासी <b>${s.address || "-"}</b> इस विद्यालय के नियमित विद्यार्थी हैं। विद्यालय अभिलेख (SR क्रमांक <b>${s.sr}</b>) के अनुसार इनकी जन्म तिथि <b>${s.dob || "-"}</b> है तथा वर्तमान सत्र में ये कक्षा <b>${s.cls}</b> में अध्ययनरत हैं।`,
-        tc: `प्रमाणित किया जाता है कि <b>${s.name}</b>, पिता <b>${s.father}</b>, माता <b>${s.mother || "-"}</b>, निवासी <b>${s.address || "-"}</b> (SR क्रमांक: <b>${s.sr}</b>, जन्म तिथि: <b>${s.dob || "-"}</b>) इस विद्यालय में कक्षा <b>${s.cls}</b> में अध्ययनरत रहे हैं। विद्यालय की शुल्क स्थिति के अनुसार बकाया शुल्क <b>₹${due}</b> है। अभिभावक के अनुरोध पर इन्हें स्थानांतरण प्रमाण पत्र (TC) प्रदान किया जाता है।`,
-        character: `प्रमाणित किया जाता है कि <b>${s.name}</b>, पुत्र/पुत्री <b>${s.father}</b>, कक्षा <b>${s.cls}</b> (SR क्रमांक <b>${s.sr}</b>) का विद्यालय में अध्ययन के दौरान आचरण एवं चरित्र अति उत्तम रहा है। इन्होंने विद्यालय के सभी नियमों का पालन किया है।`,
-        fee: `प्रमाणित किया जाता है कि छात्र/छात्रा <b>${s.name}</b>, पिता <b>${s.father}</b>, कक्षा <b>${s.cls}</b> (SR क्रमांक <b>${s.sr}</b>) की कुल वार्षिक फ़ीस <b>₹${s.feeTotal}</b> में से <b>₹${s.feePaid}</b> जमा हो चुकी है। वर्तमान में शेष बकाया राशि <b>₹${due}</b> है।`
-      };
-      document.getElementById("docBody").innerHTML = `
-        <div class="cert-frame">
-          <div style="text-align:center;">
-            <h2 style="margin:0;">उड़ान रिद्धि सिद्धि पब्लिक स्कूल</h2>
-            <div style="font-size:13px;color:#4b5563;">ग्राम कछनारा, ब्लॉक डग, जिला झालावाड़ (राजस्थान)</div>
-          </div>
-          <div class="cert-title">${titles[type]}</div>
-          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:14px;">
-            <span>क्रमांक: SR-${s.sr}/2026-27</span>
-            <span>दिनांक: ${today}</span>
-          </div>
-          <p style="line-height:1.9;font-size:15px;">${bodies[type]}</p>
-          <p style="margin-top:16px;">हम इनके उज्ज्वल भविष्य की कामना करते हैं।</p>
-          <div style="display:flex;justify-content:space-between;margin-top:42px;font-size:13px;font-weight:700;">
-            <span>विद्यालय सील</span>
-            <span style="border-top:1px dashed #334155;padding-top:4px;">हस्ताक्षर प्रधानाध्यापक / निदेशक</span>
-          </div>
-        </div>
-      `;
-      document.getElementById("profileModal").style.display = "none";
-      document.getElementById("docModal").style.display = "block";
-    }
-
-    function openFirstStudentCert() {
-      if (!db.students.length) return alert("पहले कम से कम एक छात्र जोड़ें।");
-      openCert(db.students[0].id, "tc");
-    }
-
-    function renderTCList() {
-      document.getElementById("tcStudentList").innerHTML = db.students.length ? db.students.map(s => `
-        <div class="stu-item" onclick="openProfile(${s.id})">
-          <div><b>${s.name}</b> <span class="pill">SR ${s.sr}</span> <span class="pill">${s.cls}</span></div>
-          <span style="color:#4f46e5;font-weight:700;">प्रमाण पत्र ›</span>
-        </div>
-      `).join("") : "कोई छात्र नहीं।";
-    }
-
-    function payFee(id) {
-      const s = db.students.find(x => x.id === id);
-      const amt = Number(document.getElementById("addFeeAmt").value || 0);
-      if (s && amt > 0) { s.feePaid = Number(s.feePaid || 0) + amt; saveDB(); openProfile(id); renderHome(); }
-    }
-
-    function markDay(id, present) {
-      const s = db.students.find(x => x.id === id);
-      if (!s) return;
-      s.schoolDays = Number(s.schoolDays || 0) + 1;
-      if (present) s.presentDays = Number(s.presentDays || 0) + 1;
-      saveDB(); openProfile(id); renderHome();
-    }
-
-    function addResult(id) {
-      const s = db.students.find(x => x.id === id);
-      const exam = (document.getElementById("resExam").value || "").trim();
-      const score = (document.getElementById("resScore").value || "").trim();
-      if (!s || !exam || !score) return;
-      s.results = s.results || [];
-      s.results.push({ exam, score });
-      saveDB(); openProfile(id);
-    }
-
-    function deleteStudent(id) {
-      if (confirm("क्या इस छात्र का रिकॉर्ड डिलीट करना है?")) {
-        db.students = db.students.filter(x => x.id !== id);
-        saveDB(); closeProfile(); renderHome();
-      }
-    }
-
-    function exportCSV() {
-      const rows = ["SR,Name,Father,Mother,Class,Transport,Phone,FeeTotal,FeePaid"];
-      db.students.forEach(s => rows.push(`"${s.sr}","${s.name}","${s.father}","${s.mother}","${s.cls}","${s.transport}","${s.phone}",${s.feeTotal},${s.feePaid}`));
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([rows.join("\n")], { type: "text/csv" }));
-      a.download = "ursps-students-2026-27.csv";
-      a.click();
-    }
-
-    function exportJSON() {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: "application/json" }));
-      a.download = "ursps-backup.json";
-      a.click();
-    }
-
-    function importJSON(e) {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
-        try {
-          const d = JSON.parse(r.result);
-          if (Array.isArray(d.students)) { db = { pin: d.pin || "1234", students: d.students }; saveDB(); renderHome(); alert("Restore हो गया।"); }
-        } catch { alert("अमान्य JSON फ़ाइल।"); }
-      };
-      r.readAsText(f);
-    }
-
-    function changePin() {
-      const p = prompt("नया 4-6 अंकों का PIN:");
-      if (p && /^\d{4,6}$/.test(p.trim())) { db.pin = p.trim(); saveDB(); alert("PIN बदल गया।"); }
-    }
-  </script>
-</body>
-</html>
+        document

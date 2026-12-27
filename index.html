@@ -14,7 +14,6 @@
       --muted: #6b7280;
       --orange: #ea580c;
       --orange-2: #f97316;
-      --amber: #f59e0b;
       --indigo: #4f46e5;
       --indigo-2: #6366f1;
       --green: #16a34a;
@@ -124,24 +123,30 @@
     .modal { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(15,23,42,.65); padding: 12px; overflow: auto; }
     .sheet { max-width: 640px; margin: 12px auto; background: #fff; border-radius: 24px; padding: 18px; }
     .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; }
-    .cert-frame { border: 3px double #1e293b; border-radius: 14px; padding: 16px; margin-top: 8px; background: #fff; break-inside: avoid; page-break-inside: avoid; }
-    .cert-title { text-align: center; background: #0f172a; color: #fff; padding: 9px; border-radius: 10px; font-weight: 800; margin: 10px 0; }
-    .kv { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #f1f5f9; font-size: 13.5px; break-inside: avoid; page-break-inside: avoid; }
+    .cert-frame { border: 3px double #1e293b; border-radius: 14px; padding: 18px; margin-top: 8px; background: #fff; break-inside: avoid; page-break-inside: avoid; }
+    .cert-title { text-align: center; background: #0f172a; color: #fff; padding: 10px; border-radius: 10px; font-weight: 800; margin: 12px 0; }
+    .kv { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; break-inside: avoid; page-break-inside: avoid; }
     .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
     .pill { background: #eef2ff; color: #3730a3; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
     .pill-warn { background: #fef3c7; color: #92400e; }
 
     @page { size: A4 portrait; margin: 10mm; }
     @media print {
-      html, body { width: 100%; height: auto; margin: 0 !important; padding: 0 !important; background: #fff !important; }
-      body * { visibility: hidden; }
-      #docModal, #docModal * { visibility: visible; }
-      #docModal { position: static !important; inset: auto !important; background: #fff !important; padding: 0 !important; overflow: visible !important; }
+      html, body { width: 210mm !important; margin: 0 !important; padding: 0 !important; background: #fff !important; }
+      #lockScreen, #appShell, #profileModal, .no-print { display: none !important; }
+      #docModal {
+        display: block !important; position: static !important; inset: auto !important;
+        overflow: visible !important; background: #fff !important; padding: 0 !important; margin: 0 !important;
+      }
       .sheet { max-width: 100% !important; width: 100% !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
-      .cert-frame { margin-top: 0 !important; padding: 12px 14px !important; font-size: 12px; }
-      .cert-title { margin: 8px 0 !important; padding: 7px !important; font-size: 15px; }
-      .kv { padding: 4px 0 !important; font-size: 12px !important; }
-      .no-print { display: none !important; }
+      .cert-frame {
+        margin: 0 !important; padding: 20px 22px !important; min-height: 262mm;
+        display: flex; flex-direction: column; justify-content: space-between;
+        font-size: 14.5px !important; line-height: 1.7 !important;
+        break-inside: avoid !important; page-break-inside: avoid !important;
+      }
+      .cert-title { font-size: 18px !important; padding: 11px !important; margin: 12px 0 !important; }
+      .kv { padding: 8px 0 !important; font-size: 14.5px !important; }
     }
   </style>
 </head>
@@ -302,8 +307,8 @@
     <div class="sheet">
       <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
         <button class="btn btn-ghost mini" type="button" onclick="backToProfile()">← बैक (Back)</button>
-        <button class="btn mini" type="button" onclick="window.print()">🖨️ Print / Save PDF</button>
-        <span style="margin-left:auto;font-size:12px;color:#6b7280;font-weight:700;">Document Preview</span>
+        <button class="btn mini" type="button" onclick="printSinglePage()">🖨️ Print / Save PDF</button>
+        <span style="margin-left:auto;font-size:12px;color:#6b7280;font-weight:700;">A4 Single-Page Preview</span>
       </div>
       <div id="docBody"></div>
       <div class="no-print" style="margin-top:14px;">
@@ -550,29 +555,34 @@
       if (!s) return;
       document.getElementById("docBody").innerHTML = `
         <div class="cert-frame">
-          <div style="text-align:center;">
-            <h2 style="margin:0;">उड़ान रिद्धि सिद्धि पब्लिक स्कूल</h2>
-            <div style="font-size:13px;color:#4b5563;">ग्राम कछनारा, ब्लॉक डग, जिला झालावाड़ (राजस्थान)</div>
-          </div>
-          <div class="cert-title">विद्यार्थी प्रवेश एवं पूर्ण विवरण फ़ॉर्म</div>
-          <div style="display:flex;gap:14px;align-items:center;margin-bottom:10px;">
-            <div class="photo-preview" style="width:76px;height:88px;margin:0;">${s.photo ? `<img src="${s.photo}" />` : "Photo"}</div>
-            <div style="flex:1;">
-              <div class="kv"><span>SR / Admission No.:</span><b>${s.sr}</b></div>
-              <div class="kv"><span>Class:</span><b>${s.cls}</b></div>
-              <div class="kv"><span>Transport:</span><b>${s.transport}</b></div>
+          <div>
+            <div style="text-align:center;">
+              <h2 style="margin:0;">उड़ान रिद्धि सिद्धि पब्लिक स्कूल</h2>
+              <div style="font-size:13.5px;color:#4b5563;">ग्राम कछनारा, ब्लॉक डग, जिला झालावाड़ (राजस्थान)</div>
             </div>
+            <div class="cert-title">विद्यार्थी प्रवेश एवं पूर्ण विवरण फ़ॉर्म</div>
+            <div style="display:flex;gap:14px;align-items:center;margin-bottom:12px;">
+              <div class="photo-preview" style="width:86px;height:100px;margin:0;">${s.photo ? `<img src="${s.photo}" />` : "Photo"}</div>
+              <div style="flex:1;">
+                <div class="kv"><span>SR / Admission No.:</span><b>${s.sr}</b></div>
+                <div class="kv"><span>Class:</span><b>${s.cls}</b></div>
+                <div class="kv"><span>Transport:</span><b>${s.transport}</b></div>
+              </div>
+            </div>
+            <div class="kv"><span>Student Name:</span><b>${s.name}</b></div>
+            <div class="kv"><span>Father's Name:</span><b>${s.father}</b></div>
+            <div class="kv"><span>Mother's Name:</span><b>${s.mother || "-"}</b></div>
+            <div class="kv"><span>Date of Birth:</span><b>${s.dob || "-"}</b></div>
+            <div class="kv"><span>Mobile Number:</span><b>${s.phone || "-"}</b></div>
+            <div class="kv"><span>Address:</span><b>${s.address || "-"}</b></div>
+            <div class="kv"><span>छात्र आधार नंबर:</span><b>${s.stuAadhaar || "-"}</b></div>
+            <div class="kv"><span>माता आधार नंबर:</span><b>${s.motherAadhaar || "-"}</b></div>
+            <div class="kv"><span>पिता आधार नंबर:</span><b>${s.fatherAadhaar || "-"}</b></div>
+            <div class="kv"><span>Fees (Paid / Total):</span><b>₹${s.feePaid} / ₹${s.feeTotal}</b></div>
           </div>
-          <div class="kv"><span>Student Name:</span><b>${s.name}</b></div>
-          <div class="kv"><span>Father's Name:</span><b>${s.father}</b></div>
-          <div class="kv"><span>Mother's Name:</span><b>${s.mother || "-"}</b></div>
-          <div class="kv"><span>Date of Birth:</span><b>${s.dob || "-"}</b></div>
-          <div class="kv"><span>Mobile Number:</span><b>${s.phone || "-"}</b></div>
-          <div class="kv"><span>Address:</span><b>${s.address || "-"}</b></div>
-          <div class="kv"><span>छात्र आधार नंबर:</span><b>${s.stuAadhaar || "-"}</b></div>
-          <div class="kv"><span>माता आधार नंबर:</span><b>${s.motherAadhaar || "-"}</b></div>
-          <div class="kv"><span>पिता आधार नंबर:</span><b>${s.fatherAadhaar || "-"}</b></div>
-          <div class="kv"><span>Fees (Paid / Total):</span><b>₹${s.feePaid} / ₹${s.feeTotal}</b></div>
+          <div style="display:flex;justify-content:flex-end;margin-top:28px;font-size:14px;font-weight:700;">
+            <span style="border-top:1px dashed #334155;padding-top:5px;">हस्ताक्षर प्रधानाध्यापक / निदेशक</span>
+          </div>
         </div>
       `;
       document.getElementById("profileModal").style.display = "none";
@@ -598,24 +608,97 @@
       };
       document.getElementById("docBody").innerHTML = `
         <div class="cert-frame">
-          <div style="text-align:center;">
-            <h2 style="margin:0;">उड़ान रिद्धि सिद्धि पब्लिक स्कूल</h2>
-            <div style="font-size:13px;color:#4b5563;">ग्राम कछनारा, ब्लॉक डग, जिला झालावाड़ (राजस्थान)</div>
+          <div>
+            <div style="text-align:center;">
+              <h2 style="margin:0;">उड़ान रिद्धि सिद्धि पब्लिक स्कूल</h2>
+              <div style="font-size:13.5px;color:#4b5563;">ग्राम कछनारा, ब्लॉक डग, जिला झालावाड़ (राजस्थान)</div>
+            </div>
+            <div class="cert-title">${titles[type]}</div>
+            <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:18px;">
+              <span>क्रमांक: SR-${s.sr}/2026-27</span>
+              <span>दिनांक: ${today}</span>
+            </div>
+            <p style="line-height:2;font-size:16px;">${bodies[type]}</p>
+            <p style="margin-top:20px;font-size:15px;">हम इनके उज्ज्वल भविष्य की कामना करते हैं।</p>
           </div>
-          <div class="cert-title">${titles[type]}</div>
-          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:14px;">
-            <span>क्रमांक: SR-${s.sr}/2026-27</span>
-            <span>दिनांक: ${today}</span>
-          </div>
-          <p style="line-height:1.9;font-size:15px;">${bodies[type]}</p>
-          <p style="margin-top:16px;">हम इनके उज्ज्वल भविष्य की कामना करते हैं।</p>
-          <div style="display:flex;justify-content:flex-end;margin-top:42px;font-size:13px;font-weight:700;">
-            <span style="border-top:1px dashed #334155;padding-top:4px;">हस्ताक्षर प्रधानाध्यापक / निदेशक</span>
+          <div style="display:flex;justify-content:flex-end;margin-top:48px;font-size:14px;font-weight:700;">
+            <span style="border-top:1px dashed #334155;padding-top:6px;">हस्ताक्षर प्रधानाध्यापक / निदेशक</span>
           </div>
         </div>
       `;
       document.getElementById("profileModal").style.display = "none";
       document.getElementById("docModal").style.display = "block";
+    }
+
+    function printSinglePage() {
+      const content = document.getElementById("docBody").innerHTML;
+      const win = window.open("", "_blank", "width=820,height=1120");
+      if (!win) {
+        window.print();
+        return;
+      }
+      win.document.open();
+      win.document.write(`
+        <!DOCTYPE html>
+        <html lang="hi">
+        <head>
+          <meta charset="UTF-8" />
+          <title>URSPS Print</title>
+          <style>
+            @page { size: A4 portrait; margin: 10mm; }
+            * { box-sizing: border-box; font-family: system-ui, -apple-system, "Noto Sans Devanagari", sans-serif; }
+            html, body { margin: 0; padding: 0; background: #fff; color: #111827; width: 100%; }
+            .cert-frame {
+              border: 3px double #1e293b;
+              border-radius: 12px;
+              padding: 24px;
+              min-height: 266mm;
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+              page-break-after: avoid;
+              break-after: avoid;
+            }
+            .cert-title {
+              text-align: center;
+              background: #0f172a;
+              color: #fff;
+              padding: 12px;
+              border-radius: 10px;
+              font-weight: 800;
+              font-size: 19px;
+              margin: 14px 0;
+            }
+            .kv {
+              display: flex;
+              justify-content: space-between;
+              padding: 10px 0;
+              border-bottom: 1px solid #e5e7eb;
+              font-size: 15.5px;
+            }
+            .photo-preview {
+              width: 90px;
+              height: 106px;
+              border: 2px solid #cbd5e1;
+              border-radius: 10px;
+              overflow: hidden;
+              display: grid;
+              place-items: center;
+            }
+            .photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+          </style>
+        </head>
+        <body>
+          ${content}
+          <script>
+            window.onload = function () {
+              setTimeout(function () { window.print(); }, 250);
+            };
+          <\/script>
+        </body>
+        </html>
+      `);
+      win.document.close();
     }
 
     function openFirstStudentCert() {
